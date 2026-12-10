@@ -12,7 +12,7 @@ export default function TopBar({ email }: { email?: string }) {
         <span className="brand-mark" aria-hidden>
           ◆
         </span>
-        Incident Assistant
+        Team Comms Assistant
       </Link>
       <div className="topbar-right">
         {email && <span className="muted small hide-sm">{email}</span>}

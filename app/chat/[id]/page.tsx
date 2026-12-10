@@ -12,20 +12,11 @@ import { useRequireAuth } from "@/lib/useAuth";
 const MAX = 4000;
 
 const EXAMPLES = [
-  "Payments are timing out and I see 'too many connections'.",
-  "Our replicas show 90 seconds of lag.",
-  "A customer was charged twice.",
+  "Which team owns login and sign-up?",
+  "My PR has had no review for two days. What do I do?",
+  "Should this be a Slack message or a meeting?",
 ];
 
-/** Ensure each of the six headings (and the SQL warning) starts its own paragraph in Markdown. */
-function normalizeAnswer(text: string): string {
-  return text.replace(/\n+(?=\*\*(Database|Severity|Likely cause|First checks|Fix|Escalate to):?\*\*|⚠️)/g, "\n\n");
-}
-
-function severityOf(text: string): string | null {
-  const m = text.match(/Severity:?\**\s*(SEV[1-4])/i);
-  return m ? m[1].toUpperCase() : null;
-}
 
 export default function Chat() {
   const { id } = useParams<{ id: string }>();
@@ -92,7 +83,7 @@ export default function Chat() {
           <div className="card empty">
             <p>Session not found.</p>
             <Link href="/dashboard" className="link">
-              Back to incidents
+              Back to conversations
             </Link>
           </div>
         </main>
@@ -106,7 +97,7 @@ export default function Chat() {
       <TopBar email={session?.user.email} />
       <div className="chat-sub">
         <Link href="/dashboard" className="link small">
-          ← All incidents
+          ← All conversations
         </Link>
       </div>
 
@@ -115,8 +106,8 @@ export default function Chat() {
           {messages === null && !error && <p className="muted">Loading messages…</p>}
           {messages?.length === 0 && (
             <div className="chat-empty">
-              <h2>What&apos;s happening?</h2>
-              <p className="muted">Paste an error message or describe the symptom.</p>
+              <h2>What do you want to know?</h2>
+              <p className="muted">Ask about channels, reply times, teams, reviews, meetings or escalation.</p>
               <div className="examples">
                 {EXAMPLES.map((ex) => (
                   <button key={ex} className="chip" onClick={() => send(ex)} disabled={sending}>
@@ -127,16 +118,14 @@ export default function Chat() {
             </div>
           )}
           {messages?.map((m, i) => {
-            const sev = m.role === "assistant" ? severityOf(m.content) : null;
             return (
               <div key={m.id ?? `local-${i}`} className={`msg msg-${m.role}`}>
                 {m.role === "user" ? (
                   <div className="bubble">{m.content}</div>
                 ) : (
                   <div className="answer card">
-                    {sev && <span className={`sev sev-${sev.toLowerCase()}`}>{sev}</span>}
                     <div className="md">
-                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{normalizeAnswer(m.content)}</ReactMarkdown>
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
                     </div>
                   </div>
                 )}
@@ -145,7 +134,7 @@ export default function Chat() {
           })}
           {sending && (
             <div className="msg msg-assistant">
-              <div className="answer card thinking">Checking the context document…</div>
+              <div className="answer card thinking">Checking the guide…</div>
             </div>
           )}
           <div ref={bottomRef} />
@@ -165,7 +154,7 @@ export default function Chat() {
             <textarea
               ref={inputRef}
               value={input}
-              placeholder="Paste an error or ask a follow-up…"
+              placeholder="Ask a question or a follow-up…"
               rows={2}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {

@@ -49,7 +49,7 @@ export default function Login() {
         <span className="brand-mark" aria-hidden>
           ◆
         </span>
-        Incident Assistant
+        Team Comms Assistant
       </Link>
       <form className="card auth-card" onSubmit={submit}>
         <h1>{mode === "login" ? "Log in" : "Create an account"}</h1>

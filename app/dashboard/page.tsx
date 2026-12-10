@@ -34,7 +34,7 @@ export default function Dashboard() {
       });
   }, [ready, router]);
 
-  async function newIncident() {
+  async function newConversation() {
     setCreating(true);
     setError(null);
     try {
@@ -53,17 +53,17 @@ export default function Dashboard() {
       <TopBar email={session?.user.email} />
       <main className="page">
         <div className="page-head">
-          <h1>Incidents</h1>
-          <button className="btn btn-primary" onClick={newIncident} disabled={creating}>
-            {creating ? "Starting…" : "+ New incident"}
+          <h1>Conversations</h1>
+          <button className="btn btn-primary" onClick={newConversation} disabled={creating}>
+            {creating ? "Starting…" : "+ New question"}
           </button>
         </div>
         {error && <p className="error">{error}</p>}
-        {sessions === null && !error && <p className="muted">Loading your incidents…</p>}
+        {sessions === null && !error && <p className="muted">Loading your conversations…</p>}
         {sessions?.length === 0 && (
           <div className="card empty">
-            <p>No incidents yet.</p>
-            <p className="muted small">Start one when you get paged: paste the error and get a first answer.</p>
+            <p>No conversations yet.</p>
+            <p className="muted small">Start one whenever you're not sure who to ask or where to ask it.</p>
           </div>
         )}
         {sessions && sessions.length > 0 && (
@@ -71,7 +71,7 @@ export default function Dashboard() {
             {sessions.map((s) => (
               <li key={s.id}>
                 <Link href={`/chat/${s.id}`} className="session-row">
-                  <span className="session-title">{s.title || "Untitled incident"}</span>
+                  <span className="session-title">{s.title || "Untitled conversation"}</span>
                   <span className="muted small">{formatDate(s.created_at)}</span>
                 </Link>
               </li>

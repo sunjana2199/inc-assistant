@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const headings = ["Database", "Severity", "Likely cause", "First checks", "Fix", "Escalate to"];
+const topics = ["Which channel", "Reply times", "Who owns what", "Requesting work", "Code review", "Escalation"];
 
 export default function Landing() {
   return (
@@ -10,7 +10,7 @@ export default function Landing() {
           <span className="brand-mark" aria-hidden>
             ◆
           </span>
-          Incident Assistant
+          Team Comms Assistant
         </span>
         <Link href="/login" className="btn btn-primary">
           Sign in
@@ -18,28 +18,28 @@ export default function Landing() {
       </header>
 
       <section className="hero">
-        <p className="eyebrow">For on-call engineers at Meridian Pay</p>
-        <h1>Paged at 3am? Get a reliable first answer.</h1>
+        <p className="eyebrow">For engineers at Meridian Pay</p>
+        <h1>Not sure who to ask, or where? Ask here first.</h1>
         <p className="lead">
-          Paste an error or describe the symptom. The assistant tells you which database is involved, how severe it
-          is, what to check first and who to call, using only your team&apos;s database estate document. Ask
-          follow-ups without re-explaining the incident.
+          Ask how the engineering teams work together: which channel to use, how fast people should reply, which team
+          owns what, how to request work and when to escalate. Answers come only from the team communication guide,
+          and you can ask follow-ups without repeating yourself.
         </p>
         <Link href="/login" className="btn btn-primary btn-lg">
-          Sign in to start triage
+          Sign in to ask a question
         </Link>
       </section>
 
       <section className="example card">
         <div className="example-q">
           <span className="role">You</span>
-          Payments are timing out and I see &apos;too many connections&apos;.
+          My PR has had no review for two days. What do I do?
         </div>
         <div className="example-a">
           <span className="role">Assistant</span>
           <ul className="heading-list">
-            {headings.map((h) => (
-              <li key={h}>{h}</li>
+            {topics.map((t) => (
+              <li key={t}>{t}</li>
             ))}
           </ul>
         </div>
@@ -47,16 +47,16 @@ export default function Landing() {
 
       <section className="facts">
         <div>
-          <h3>Answers only from the document</h3>
-          <p>If the estate document doesn&apos;t cover it, you get &ldquo;Not covered in the context document.&rdquo;, not a guess.</p>
+          <h3>Answers only from the guide</h3>
+          <p>If the guide doesn&apos;t cover it, the assistant says so and points you to who can help, instead of guessing.</p>
         </div>
         <div>
-          <h3>Money problems are SEV1</h3>
-          <p>Wrong balances or duplicate charges are always treated as the most serious level.</p>
+          <h3>Remembers the conversation</h3>
+          <p>Ask &ldquo;who leads that team?&rdquo; after a question and it knows which team you mean.</p>
         </div>
         <div>
-          <h3>Safe with ledger data</h3>
-          <p>Never suggests editing ledger or audit rows. Corrections are new entries.</p>
+          <h3>Shows its source</h3>
+          <p>Every answer names the section of the guide it came from, so you can check it.</p>
         </div>
       </section>
     </main>

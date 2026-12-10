@@ -153,12 +153,6 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 
 }
 .answer { padding: 14px 16px; width: 100%; min-width: 0; position: relative; }
 .thinking { color: var(--muted); font-style: italic; }
-.sev { float: right; margin: 0 0 6px 10px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 6px; color: #fff; }
-.sev-sev1 { background: var(--sev1); }
-.sev-sev2 { background: var(--sev2); }
-.sev-sev3 { background: var(--sev3); }
-.sev-sev4 { background: var(--sev4); }
-@media (prefers-color-scheme: dark) { .sev { color: #0f1218; } }
 
 .md { overflow-wrap: anywhere; }
 .md > :first-child { margin-top: 0; }
