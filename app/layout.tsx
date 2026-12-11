@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Incident Assistant",
-  description: "Triage Meridian Pay database incidents from the team's context document.",
+  title: "Team Comms Assistant",
+  description: "Answers questions about how Meridian Pay's engineering teams communicate, from the team communication guide.",
 };
 
 export const viewport: Viewport = {

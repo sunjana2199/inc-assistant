@@ -1,19 +1,48 @@
-# Database Incident Assistant
+# Team Comms Assistant
 
-For on-call engineers, help triage a database incident, using one AI action that answers only from the team's context document and remembers the conversation.
+A chatbot with sign-up and login that answers questions about how an engineering organisation communicates, using only the team communication guide (a PDF) and remembering the conversation.
 
-Paste an error like *"Payments are timing out, too many connections"* and get the database involved, the severity, likely causes, first checks, the fix and who to escalate to. Then ask *"what about the replica?"* without re-explaining.
+Ask *"My PR has had no review for two days. What do I do?"* or *"Which team owns login?"*, then follow up with *"what are their office hours?"* without repeating yourself. If the guide doesn't cover a question, it says so instead of guessing.
 
-- **Product spec:** [docs/PRD.md](docs/PRD.md)
-- **Technical spec and test plan:** [docs/TRD.md](docs/TRD.md)
-- **Context document the AI answers from:** [backend/wise_context.md](backend/wise_context.md) (Meridian Pay, a fictional payments company)
+- **Document the AI answers from:** [backend/team_comms_guide.pdf](backend/team_comms_guide.pdf), built from [docs/team_comms_guide.md](docs/team_comms_guide.md) (Meridian Pay, a fictional company)
+- **To change the guide:** edit the Markdown, run `backend/.venv/bin/python scripts/build_guide_pdf.py` (needs `pip install fpdf2`), then restart the backend.
+- **Earlier version:** the Database Incident Assistant, with its specs and context document, is in [archive/](archive/).
+
+## Repo structure
+
+```
+inc-assistant/
+├── app/
+│   └── page.tsx                the chat (the whole app is one screen)
+├── components/
+│   ├── AuthModal.tsx           log in / sign up popup, shown when you first send
+│   └── TopBar.tsx              app name, Log in / Log out
+├── lib/                      frontend helpers: Supabase client, API calls
+├── backend/                  FastAPI app (the brain)
+│   ├── main.py                 API routes: /health, /sessions, /chat
+│   ├── chain.py                system prompt + PDF + history -> Gemini
+│   ├── team_comms_guide.pdf    the document the AI answers from
+│   ├── history.py              load and save conversations in Supabase
+│   ├── auth.py                 check the user's login token
+│   └── db.py                   Supabase connection
+├── docs/
+│   └── team_comms_guide.md     source of the guide PDF (edit this)
+├── scripts/
+│   ├── build_guide_pdf.py      turns the guide Markdown into the PDF
+│   └── chat.py                 chat with the AI in the terminal, no login needed
+├── supabase/
+│   └── schema.sql              database tables: sessions, messages
+├── api/index.py              Vercel entry point for the backend
+└── archive/                  earlier versions, not used by the app
+    └── incident-assistant/     the first version: README, PRD, TRD, wise_context.md, prompt
+```
 
 ## Stack
 
 Next.js (frontend) · FastAPI (backend, Python) · LangChain + Gemini · Supabase (auth + Postgres) · one Vercel project
 
 ```
-browser ──/api/py/chat──▶ FastAPI ──▶ LangChain (system prompt + wise_context.md + last 10 messages + question) ──▶ Gemini
+browser ──/api/py/chat──▶ FastAPI ──▶ LangChain (system prompt + team_comms_guide.pdf + last 10 messages + question) ──▶ Gemini
                             │
                             └──▶ Supabase: verify token, load history, save both messages
 ```
@@ -62,7 +91,7 @@ Open http://localhost:3000. Check the API with http://localhost:3000/api/py/heal
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase publishable / anon key |
 
 4. **Supabase:** Authentication → URL Configuration → set Site URL to your Vercel URL.
-5. Open `https://<your-app>.vercel.app/api/py/health`, then the site itself. Sign up and run the test plan in [docs/TRD.md](docs/TRD.md#test-plan).
+5. Open `https://<your-app>.vercel.app/api/py/health`, then the site itself. Sign up and ask a few questions from the guide, plus one it does not cover.
 
 ## API
 
