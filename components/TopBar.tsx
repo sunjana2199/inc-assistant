@@ -1,30 +1,34 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { signOut } from "@/lib/useAuth";
+import { supabase } from "@/lib/supabase";
 
-export default function TopBar({ email }: { email?: string }) {
-  const router = useRouter();
+type Props = {
+  email?: string;
+  onLogin: () => void;
+};
+
+export default function TopBar({ email, onLogin }: Props) {
   return (
     <header className="topbar">
-      <Link href="/dashboard" className="brand">
+      <span className="brand">
         <span className="brand-mark" aria-hidden>
           ◆
         </span>
         Team Comms Assistant
-      </Link>
+      </span>
       <div className="topbar-right">
-        {email && <span className="muted small hide-sm">{email}</span>}
-        <button
-          className="btn btn-ghost"
-          onClick={async () => {
-            await signOut();
-            router.replace("/login");
-          }}
-        >
-          Log out
-        </button>
+        {email ? (
+          <>
+            <span className="muted small hide-sm">{email}</span>
+            <button className="btn btn-ghost" onClick={() => supabase.auth.signOut()}>
+              Log out
+            </button>
+          </>
+        ) : (
+          <button className="btn btn-ghost" onClick={onLogin}>
+            Log in
+          </button>
+        )}
       </div>
     </header>
   );

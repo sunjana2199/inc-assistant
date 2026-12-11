@@ -12,13 +12,12 @@ Ask *"My PR has had no review for two days. What do I do?"* or *"Which team owns
 
 ```
 inc-assistant/
-├── app/                      Next.js pages (the screens)
-│   ├── page.tsx                landing page
-│   ├── login/                  sign up and log in
-│   ├── dashboard/              list of your conversations
-│   └── chat/[id]/              one conversation
-├── components/               shared UI (top bar)
-├── lib/                      frontend helpers: Supabase client, API calls, login check
+├── app/
+│   └── page.tsx                the chat (the whole app is one screen)
+├── components/
+│   ├── AuthModal.tsx           log in / sign up popup, shown when you first send
+│   └── TopBar.tsx              app name, Log in / Log out
+├── lib/                      frontend helpers: Supabase client, API calls
 ├── backend/                  FastAPI app (the brain)
 │   ├── main.py                 API routes: /health, /sessions, /chat
 │   ├── chain.py                system prompt + PDF + history -> Gemini
@@ -29,7 +28,8 @@ inc-assistant/
 ├── docs/
 │   └── team_comms_guide.md     source of the guide PDF (edit this)
 ├── scripts/
-│   └── build_guide_pdf.py      turns the guide Markdown into the PDF
+│   ├── build_guide_pdf.py      turns the guide Markdown into the PDF
+│   └── chat.py                 chat with the AI in the terminal, no login needed
 ├── supabase/
 │   └── schema.sql              database tables: sessions, messages
 ├── api/index.py              Vercel entry point for the backend
